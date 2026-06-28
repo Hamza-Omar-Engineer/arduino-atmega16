@@ -1,0 +1,2437 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاريع المتحكمات الصغرية | Microcontroller Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7b2ff7;
+            --accent: #ff2d75;
+            --gold: #ffd700;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: var(--darker);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== 3D CLOUD BACKGROUND ===== */
+        #cloud-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #0a0a2e 0%, #1a1a4e 30%, #2d1b69 60%, #0a0a1a 100%);
+        }
+
+        .cloud-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .cloud {
+            position: absolute;
+            border-radius: 100px;
+            opacity: 0.15;
+            filter: blur(40px);
+            animation: float-cloud linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            border-radius: 100px;
+            background: inherit;
+        }
+
+        .cloud1 {
+            width: 300px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: 10%;
+            left: -300px;
+            animation-duration: 25s;
+            transform: translateZ(-200px);
+        }
+        .cloud1::before { width: 180px; height: 180px; top: -90px; left: 50px; }
+        .cloud1::after { width: 150px; height: 150px; top: -70px; left: 120px; }
+
+        .cloud2 {
+            width: 250px;
+            height: 100px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            top: 30%;
+            left: -250px;
+            animation-duration: 30s;
+            animation-delay: -5s;
+            transform: translateZ(-100px);
+        }
+        .cloud2::before { width: 150px; height: 150px; top: -75px; left: 40px; }
+        .cloud2::after { width: 120px; height: 120px; top: -60px; left: 100px; }
+
+        .cloud3 {
+            width: 350px;
+            height: 140px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            top: 50%;
+            left: -350px;
+            animation-duration: 35s;
+            animation-delay: -10s;
+            transform: translateZ(-300px);
+        }
+        .cloud3::before { width: 200px; height: 200px; top: -100px; left: 60px; }
+        .cloud3::after { width: 170px; height: 170px; top: -85px; left: 140px; }
+
+        .cloud4 {
+            width: 280px;
+            height: 110px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            top: 70%;
+            left: -280px;
+            animation-duration: 28s;
+            animation-delay: -15s;
+            transform: translateZ(-150px);
+        }
+        .cloud4::before { width: 160px; height: 160px; top: -80px; left: 45px; }
+        .cloud4::after { width: 130px; height: 130px; top: -65px; left: 110px; }
+ .cloud5 {
+            width: 320px;
+            height: 130px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            top: 15%;
+            left: -320px;
+            animation-duration: 32s;
+            animation-delay: -20s;
+            transform: translateZ(-250px);
+        }
+        .cloud5::before { width: 190px; height: 190px; top: -95px; left: 55px; }
+        .cloud5::after { width: 160px; height: 160px; top: -80px; left: 130px; }
+
+        .cloud6 {
+            width: 260px;
+            height: 105px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            top: 40%;
+            left: -260px;
+            animation-duration: 27s;
+            animation-delay: -8s;
+            transform: translateZ(-180px);
+        }
+        .cloud6::before { width: 155px; height: 155px; top: -77px; left: 42px; }
+        .cloud6::after { width: 125px; height: 125px; top: -62px; left: 105px; }
+
+        .cloud7 {
+            width: 340px;
+            height: 135px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            top: 60%;
+            left: -340px;
+            animation-duration: 33s;
+            animation-delay: -12s;
+            transform: translateZ(-220px);
+        }
+        .cloud7::before { width: 195px; height: 195px; top: -97px; left: 58px; }
+        .cloud7::after { width: 165px; height: 165px; top: -82px; left: 135px; }
+
+        .cloud8 {
+            width: 290px;
+            height: 115px;
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            top: 80%;
+            left: -290px;
+            animation-duration: 29s;
+            animation-delay: -18s;
+            transform: translateZ(-120px);
+        }
+        .cloud8::before { width: 170px; height: 170px; top: -85px; left: 48px; }
+        .cloud8::after { width: 140px; height: 140px; top: -70px; left: 115px; }
+
+        @keyframes float-cloud {
+            0% { transform: translateX(0) translateZ(var(--z, -200px)); }
+            100% { transform: translateX(calc(100vw + 400px)) translateZ(var(--z, -200px)); }
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: pulse-glow 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0,212,255,0.5); transform: scale(1); }
+            50% { text-shadow: 0 0 40px rgba(0,212,255,0.8); transform: scale(1.05); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+ background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .instructor {
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+        }
+
+        .nav-scroll {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+
+        .nav-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav-scroll::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: #fff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,212,255,0.3);
+        }
+
+        /* ===== PROJECT CARDS ===== */
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,212,255,0.1);
+            border-color: rgba(0,212,255,0.3);
+        }
+
+        .project-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .project-title-group {
+            flex: 1;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+ .project-title-en {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 300;
+        }
+
+        .controller-badge {
+            padding: 8px 16px;
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 20px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-body {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 1rem;
+        }
+
+        .description-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            padding: 20px;
+            border-right: 3px solid var(--primary);
+            line-height: 1.8;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .component-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .component-item:hover {
+            background: rgba(0,212,255,0.05);
+            border-color: rgba(0,212,255,0.2);
+            transform: translateX(-5px);
+        }
+
+        .component-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .component-icon i {
+            font-size: 1rem;
+            color: white;
+        }
+
+        .component-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .circuit-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .code-container {
+            background: #0d1117;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .code-header {
+            background: rgba(255,255,255,0.05);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .code-title {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red { background: #ff5f56; }
+        .code-dot.yellow { background: #ffbd2e; }
+        .code-dot.green { background: #27c93f; }
+
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .code-body pre {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: #e6edf3;
+            direction: ltr;
+            text-align: left;
+        }
+ .code-keyword { color: #ff7b72; }
+        .code-function { color: #d2a8ff; }
+        .code-string { color: #a5d6ff; }
+        .code-comment { color: #8b949e; }
+        .code-number { color: #79c0ff; }
+        .code-macro { color: #ffa657; }
+
+        .explanation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .explanation-list li {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--accent);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .explanation-list li:hover {
+            background: rgba(255,45,117,0.05);
+            transform: translateX(-5px);
+        }
+
+        .explanation-list li::before {
+            content: '▸';
+            color: var(--accent);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .explanation-list li span.code-inline {
+            background: rgba(0,212,255,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--primary);
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        /* ===== FOOTER ===== */
+        .main-footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.5) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), var(--accent), transparent);
+        }
+
+        .footer-glow {
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 300px;
+            background: radial-gradient(ellipse, rgba(0,212,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .designer-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #ff8c00, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .designer-text::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .footer-sub {
+            color: rgba(255,255,255,0.4);
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,212,255,0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.5);
+        }
+ /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main-title { font-size: 2rem; }
+            .project-header { flex-direction: column; text-align: center; }
+            .components-grid { grid-template-columns: 1fr; }
+            .designer-text { font-size: 1.3rem; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Cloud Background -->
+    <div class="cloud-container">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="cloud cloud4"></div>
+        <div class="cloud cloud5"></div>
+        <div class="cloud cloud6"></div>
+        <div class="cloud cloud7"></div>
+        <div class="cloud cloud8"></div>
+    </div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo-icon">
+            <i class="fas fa-microchip"></i>
+        </div>
+        <h1 class="main-title">مشاريع المتحكمات الصغرية</h1>
+        <p class="subtitle">Microcontroller Projects Collection - AVR & Arduino</p>
+        <p class="instructor"><i class="fas fa-chalkboard-teacher"></i> إعداد: م. آمال</p>
+        <p class="subtitle" style="margin-top: 10px; font-size: 1rem;">بنية الحاسوب 2 - المتحكم الصغري</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-scroll" id="navScroll">
+            <button class="nav-btn active" onclick="scrollToProject(0)">المشروع 1</button>
+            <button class="nav-btn" onclick="scrollToProject(1)">المشروع 2</button>
+            <button class="nav-btn" onclick="scrollToProject(2)">المشروع 3</button>
+            <button class="nav-btn" onclick="scrollToProject(3)">المشروع 4</button>
+            <button class="nav-btn" onclick="scrollToProject(4)">المشروع 5</button>
+            <button class="nav-btn" onclick="scrollToProject(5)">المشروع 6</button>
+            <button class="nav-btn" onclick="scrollToProject(6)">المشروع 7</button>
+            <button class="nav-btn" onclick="scrollToProject(7)">المشروع 8</button>
+            <button class="nav-btn" onclick="scrollToProject(8)">المشروع 9</button>
+            <button class="nav-btn" onclick="scrollToProject(9)">المشروع 10</button>
+            <button class="nav-btn" onclick="scrollToProject(10)">المشروع 11</button>
+            <button class="nav-btn" onclick="scrollToProject(11)">المشروع 12</button>
+            <button class="nav-btn" onclick="scrollToProject(12)">المشروع 13</button>
+        </div>
+    </nav>
+
+    <!-- Projects Container -->
+    <div class="projects-container" id="projectsContainer">
+
+        <!-- Project 1 -->
+        <div class="project-card fade-in" id="project-0">
+            <div class="project-header">
+                <div class="project-number">1</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الأول - حماية أساسية</h2>
+                    <p class="project-title-en">Project 1 - Basic Security System</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+ <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        جزء من منظومة حماية من السرقة خارج أوقات الدوام. يقوم الحارس بتفعيل المنظومة عند نهاية الدوام وإبطالها عند بداية الدوام باستخدام زر ضغط. عند حدوث حركة والمنظومة مفعلة، يقوم النظام بإطلاق إنذار صوتي.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">حساس حركة رقمي (مفتاح SPDT) على PA1 - يعطي 5V عند الحركة، 0V عند الراحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور إنذار 5V على PA6</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر تفعيل (ACTIVE) على PC0 - موصول للأرض مع مقاومة سحب للأعلى 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد أخضر (حالة التفعيل) على PC1 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر إلغاء تفعيل (DEACTIVATE) على PC2 - موصول للتغذية مع مقاومة سحب للأسفل 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد طاقة (LED-RED) على PC3 مع مقاومة 220Ω</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        الدارة تستخدم متحكم ATmega16. حساس الحركة ممثل بمفتاح SPDT موصول على PA1. زمور الإنذار BUZ1 على PA6. زر التفعيل ACTIVE على PC0 موصول للأرض (GND) مع مقاومة سحب للأعلى pull-up داخلية. ليد التفعيل LED-GREEN على PC1 مع مقاومة 220Ω. زر الإلغاء DEACTIVATE على PC2 موصول للتغذية VCC مع مقاومة سحب للأسفل pull-down 10KΩ. ليد الطاقة LED-RED على PC3 مع مقاومة 220Ω. عند الضغط على ACTIVE يُفعل النظام ويُضاء LED-GREEN. عند الضغط على DEACTIVATE يُلغى التفعيل. عند كشف حركة والنظام مفعل، يُشغل الزمور على PA6.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+
+int main(void)
+{
+    int active = 0;
+ // إعدادات الدخل/الخرج
+    DDRA = 0b01000000;   // PA6 خرج للزمور
+    DDRC = 0b00001010;   // PC1 و PC3 مخارج لليدات
+    PORTC = 0b00001001;  // تفعيل pull-up على PC0 و PC2
+
+    while (1)
+    {
+        // تفعيل المنظومة (الزر موصول للأرض - نشط LOW)
+        if (!(PINC &amp; 0b1)) {
+            active = 1;
+            PORTC |= 0b10;   // إضاءة ليد التفعيل LED-GREEN
+        }
+
+        // إلغاء تفعيل المنظومة (الزر موصول للتغذية - نشط HIGH)
+        if (PINC &amp; 0b100) {
+            active = 0;
+            PORTA &amp;= ~0b01000000;  // إطفاء الزمور
+            PORTC &amp;= ~0b10;        // إطفاء ليد التفعيل
+        }
+
+        // كشف الحركة والمنظومة مفعلة
+        if (PINA &amp; 0b00000010 &amp;&amp; active == 1)
+            PORTA |= 0b01000000;   // تشغيل الزمور على PA6
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>DDRA = 0b01000000</span>: جعل الطرف PA6 كخرج للتحكم بالزمور</li><li><span class='code-inline'>DDRC = 0b00001010</span>: جعل PC1 (ليد التفعيل) و PC3 (ليد الطاقة) كمخارج</li><li><span class='code-inline'>PORTC = 0b00001001</span>: تفعيل مقاومات السحب للأعلى الداخلية على PC0 و PC2</li><li><span class='code-inline'>if (!(PINC & 0b1))</span>: التحقق من زر التفعيل - عندما يُضغط يصبح LOW</li><li><span class='code-inline'>PORTC |= 0b10</span>: تشغيل ليد التفعيل (PC1) بتفعيل البت رقم 1</li><li><span class='code-inline'>if (PINC & 0b100)</span>: التحقق من زر الإلغاء - عندما يُضغط يصبح HIGH</li><li><span class='code-inline'>PORTA &= ~0b01000000</span>: إطفاء الزمور بإلغاء البت رقم 6 في PORTA</li><li><span class='code-inline'>if (PINA & 0b00000010 && active == 1)</span>: كشف الحركة فقط عندما تكون المنظومة مفعلة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card fade-in" id="project-1">
+            <div class="project-header">
+                <div class="project-number">2</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الثاني - نظام تبريد ADC مع LM35</h2>
+                    <p class="project-title-en">Project 2 - Cooling System with ADC & LM35</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    Arduino UNO
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام تبريد يستخدم حساس حرارة تماثلي LM35 لقياس درجة الحرارة وتشغيل مروحة تبريد DC 12V عند تجاوز الحرارة 30 درجة مئوية. يستخدم المحول التماثل-رقمي ADC المدمج في Arduino.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">Arduino UNO R3</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد تشغيل (LED-GREEN) على الطرف 13 مع مقاومة 220Ω</div>
+ </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">حساس حرارة تماثلي LM35 على الطرف A4 - يعطي 10mV لكل درجة مئوية</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مروحة تبريد DC 12V على الطرف 9</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ترانزستور NPN 2N2222 لقيادة المروحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">دايود حماية 1N4001 (Flyback Diode) موازٍ للمروحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مقاومة 1KΩ للقاعدة، مقاومة 220Ω لليد</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        الدارة تحتوي على Arduino UNO مع LM35 موصول على A4. المروحة DC 12V تُقاد عبر ترانزستور 2N2222 حيث القاعدة موصولة للطرف 9 عبر مقاومة 1KΩ. دايود حماية 1N4001 موصول بشكل موازٍ للمروحة لحماية الترانزستور من التيار الرجعي. ليد تشغيل LED-GREEN على الطرف 13 مع مقاومة 220Ω. LM35 يعطي جهد تماثلي يتناسب طردياً مع الحرارة (10mV/°C). Arduino يقرأ هذا الجهد عبر ADC 10-bit.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#define LM35 A4
+#define PWR_LED 13
+#define FAN 9
+#define VREF 5000  // 5V = 5000mV
+
+void setup() {
+    pinMode(PWR_LED, OUTPUT);
+    digitalWrite(PWR_LED, HIGH);  // تشغيل ليد الطاقة دائماً
+    pinMode(FAN, OUTPUT);         // جعل الطرف 9 كخرج
+}
+
+void loop() {
+    int eq = analogRead(LM35);           // قراءة ADC (0-1023)
+    int vi = eq / 1023.0 * 5000;          // تحويل إلى ملي فولت
+    int temperature = vi / 10;             // LM35: 10mV لكل درجة
+
+    if (temperature &gt; 30)
+        digitalWrite(FAN, HIGH);          // تشغيل المروحة
+    else
+        digitalWrite(FAN, LOW);           // إيقاف المروحة
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>#define LM35 A4</span>: تعريف الطرف A4 لقراءة الحساس</li><li><span class='code-inline'>analogRead(LM35)</span>: قراءة القيمة التماثلية من 0 إلى 1023 (10-bit ADC)</li><li><span class='code-inline'>eq / 1023.0 * 5000</span>: تحويل القيمة الرقمية إلى ملي فولت باستخدام جهد المرجع 5V</li><li><span class='code-inline'>vi / 10</span>: حساب درجة الحرارة حيث LM35 يعطي 10mV لكل درجة مئوية</li><li><span
+ class='code-inline'>if (temperature > 30)</span>: التحقق من تجاوز الحرارة للحد المطلوب (30°C)</li><li><span class='code-inline'>digitalWrite(FAN, HIGH)</span>: تشغيل المروحة عند تجاوز الحرارة 30 درجة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card fade-in" id="project-2">
+            <div class="project-header">
+                <div class="project-number">3</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الثالث - نظام إنذار متعدد الحساسات</h2>
+                    <p class="project-title-en">Project 3 - Multi-Sensor Alarm System</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    Arduino UNO
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        جزء من منظومة حماية مؤلفة من ثلاث طوابق. كل طابق يحتوي على حساس حركة منفصل و ليد إشارة على لوحة المراقبة. عند حدوث حركة والمنظومة مفعلة، يُطلق إنذار صوتي ويُضاء الليد المقابل للطابق.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">Arduino UNO R3</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ثلاث حساسات حركة رقمية على 5, 6, 7 - 5V عند الحركة، 0V عند الراحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ثلاث ليدات إشارة على 2, 3, 4 مع مقاومات 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور إنذار 12V على 8 عبر ترانزستور 2N2222</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد طاقة على 19 (PB5) مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر تفعيل (ACTIVE) على 14 - موصول للأرض مع pull-up داخلية</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد إشارة التفعيل على 15</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر إلغاء تفعيل (DEACTIVE) على 16 - موصول للتغذية</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+ Arduino UNO مع ثلاثة حساسات حركة رقمية على 5,6,7. ثلاثة ليدات LED على 2,3,4 مع مقاومات 220Ω. زمور 12V على 8 عبر ترانزستور 2N2222 مع مقاومة 1KΩ. زر التفعيل على 14 مع تفعيل pull-up داخلية. زر الإلغاء على 16 مع مقاومة سحب للأسفل. يستخدم مصفوفات لتنظيم الأطراف وتسهيل التعامل معها.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#define BUZZER 8
+#define ACTIVE_BTN 14
+#define ACTIVE_LED 15
+#define DEACTIVE_BTN 16
+#define POWER 19
+
+const int leds[] = {2, 3, 4};      // ليدات الطوابق
+const int sensors[] = {5, 6, 7};   // حساسات الحركة
+int active = 0;
+
+void setup() {
+    active = 0;
+    for(int i = 0; i &lt; 3; i++)
+        pinMode(leds[i], OUTPUT);
+    pinMode(BUZZER, OUTPUT);
+    pinMode(ACTIVE_BTN, INPUT_PULLUP);  // تفعيل pull-up داخلية
+    pinMode(ACTIVE_LED, OUTPUT);
+    pinMode(POWER, OUTPUT);
+    digitalWrite(POWER, HIGH);           // تشغيل ليد الطاقة
+}
+
+void loop() {
+    // تفعيل المنظومة
+    if (!digitalRead(ACTIVE_BTN)) {
+        active = 1;
+        digitalWrite(ACTIVE_LED, HIGH);
+    }
+
+    // إلغاء تفعيل المنظومة
+    if (digitalRead(DEACTIVE_BTN)) {
+        active = 0;
+        digitalWrite(ACTIVE_LED, LOW);
+        digitalWrite(BUZZER, LOW);
+        for(int i = 0; i &lt; 3; i++)
+            digitalWrite(leds[i], LOW);
+    }
+
+    // كشف الحركة في جميع الطوابق
+    if (active) {
+        for(int i = 0; i &lt; 3; i++) {
+            if(digitalRead(sensors[i])) {
+                digitalWrite(BUZZER, HIGH);
+                digitalWrite(leds[i], HIGH);
+            }
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>const int leds[] = {2, 3, 4}</span>: مصفوفة تحتوي على أطراف ليدات الطوابق الثلاثة</li><li><span class='code-inline'>const int sensors[] = {5, 6, 7}</span>: مصفوفة تحتوي على أطراف حساسات الحركة</li><li><span class='code-inline'>INPUT_PULLUP</span>: تفعيل مقاومة السحب للأعلى الداخلية على الطرف 14</li><li><span class='code-inline'>!digitalRead(ACTIVE_BTN)</span>: التحقق من الضغط على زر التفعيل (نشط LOW)</li><li><span class='code-inline'>for loop</span>: التكرار على جميع الحساسات والليدات باستخدام المصفوفات</li><li><span class='code-inline'>digitalRead(sensors[i])</span>: قراءة كل حساس على حدة وكشف الحركة</li><li><span class='code-inline'>digitalWrite(leds[i], HIGH)</span>: تشغيل الليد المقابل للطابق الذي حدث فيه الحركة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card fade-in" id="project-3">
+            <div class="project-header">
+                <div class="project-number">4</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الرابع - نظام تبريد PWM متقدم</h2>
+ <p class="project-title-en">Project 4 - Advanced PWM Cooling System</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    Arduino UNO
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام تبريد متقدم يتحكم بسرعة المروحة بناءً على درجة الحرارة باستخدام تقنية PWM (تعديل عرض النبضة). المروحة تدور بـ 4 مستويات سرعة مختلفة حسب الحرارة.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">Arduino UNO R3</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد تشغيل (LED-RED) على الطرف 13 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">حساس حرارة تماثلي LM35 على الطرف A4</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مروحة تبريد DC 12V على الطرف 9 (يدعم PWM)</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ترانزستور NPN 2N2222 لقيادة المروحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">دايود حماية (Flyback Diode) موازٍ للمروحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مقاومة 1KΩ للقاعدة، مقاومة 220Ω لليد</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        مشابه للمشروع الثاني لكن مع استخدام PWM على الطرف 9 للتحكم بسرعة المروحة. المروحة تدور بكامل سرعتها (100% PWM) عندما تتجاوز الحرارة 45°C. نصف السرعة (50% PWM = 127/255) عندما تتجاوز 35°C. ربع السرعة (25% PWM = 64/255) عندما تتجاوز 30°C. وتتوقف (0% PWM) عندما تكون الحرارة 30°C أو أقل. يستخدم الطرف 9 لأنه يدعم PWM في Arduino.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+ <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#define VREF 5000    // 5V = 5000mV
+#define FAN 9        // طريقة PWM
+#define LM35 A4
+#define ON_LED 13
+
+void setup() {
+    pinMode(FAN, OUTPUT);
+    pinMode(ON_LED, OUTPUT);
+    digitalWrite(ON_LED, HIGH);  // تشغيل ليد الطاقة
+}
+
+void loop() {
+    uint16_t ADCResult = analogRead(LM35);    // قراءة ADC
+    float vin = ADCResult / 1023.0 * VREF;     // تحويل إلى ملي فولت
+    uint8_t T = vin / 10;                      // حساب الحرارة
+
+    if (T &gt; 45)
+        digitalWrite(FAN, HIGH);              // كامل السرعة (255 = 100%)
+    else if (T &gt; 35)
+        analogWrite(FAN, 127);                // نصف السرعة (50%)
+    else if (T &gt; 30)
+        analogWrite(FAN, 64);                 // ربع السرعة (25%)
+    else
+        digitalWrite(FAN, LOW);              // متوقفة (0%)
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>#define FAN 9</span>: الطرف 9 يدعم PWM في Arduino UNO</li><li><span class='code-inline'>analogWrite(FAN, 127)</span>: PWM بنسبة 50% (127 من 255)</li><li><span class='code-inline'>analogWrite(FAN, 64)</span>: PWM بنسبة 25% (64 من 255)</li><li><span class='code-inline'>digitalWrite(FAN, HIGH)</span>: PWM بنسبة 100% (مكافئ لـ analogWrite(FAN, 255))</li><li><span class='code-inline'>digitalWrite(FAN, LOW)</span>: PWM بنسبة 0% (مكافئ لـ analogWrite(FAN, 0))</li><li>التحكم التدريجي: 4 مستويات سرعة بناءً على درجة الحرارة بفواصل 30°C و 35°C و 45°C</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card fade-in" id="project-4">
+            <div class="project-header">
+                <div class="project-number">5</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الخامس - عداد صاعد/نازل مع 7-Segment</h2>
+                    <p class="project-title-en">Project 5 - Up/Down Counter with 7-Segment Display</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    Arduino UNO
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام عداد صاعد ونازل باستخدام ثلاثة أزرار وسباعية قطع 7-segment مع كود رد داخلي (BCD to 7-seg decoder). العداد يتراوح بين 0 و 9.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">Arduino UNO R3</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ثلاثة أزرار ضغط على 8, 9, 10 - موصولة للأرض (GND)</div>
+ </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سباعية قطع 7-seg على 0..3 مع كود رد داخلي (7447)</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مقاومات سحب للأعلى داخلية (INPUT_PULLUP)</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        Arduino UNO مع ثلاثة أزرار على 8,9,10 موصولة للأرض مع تفعيل مقاومات السحب للأعلى الداخلية. سباعية قطع على 0-3 مع كود رد داخلي (BCD to 7-segment decoder مثل 7447) يحول القيمة الثنائية المرمزة عشرياً BCD إلى ترميز السباعية. الزر 8 يزيد العدد، الزر 9 ينقصه، والزر 10 يصفّره.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>int count = 0;       // العداد
+int q1 = 0, q2 = 0;  // مؤشرات منع التكرار
+
+void setup() {
+    DDRD = 0X0F;     // جعل 0-3 كمخارج للـ 7-seg
+    PORTB = 0X07;    // تفعيل pull-up على 8,9,10
+}
+
+void loop() {
+    // زر الزيادة (8) - يزيد العدد حتى 9
+    if (!(PINB &amp; (1&lt;&lt;0)) &amp;&amp; count &lt; 9) {
+        if (q1 == 0) {
+            q1 = 1;
+            count++;
+        }
+    }
+
+    // زر النقصان (9) - ينقص العدد حتى 0
+    if (!(PINB &amp; (1&lt;&lt;1)) &amp;&amp; count &gt; 0) {
+        if (q2 == 0) {
+            q2 = 1;
+            count--;
+        }
+    }
+
+    // زر التصفير (10) - يصفر العدد
+    if (!(PINB &amp; (1&lt;&lt;2))) {
+        count = 0;
+    }
+
+    // إعادة تعيين المؤشرات عند رفع الضغط
+    if (PINB &amp; (1&lt;&lt;0)) q1 = 0;
+    if (PINB &amp; (1&lt;&lt;1)) q2 = 0;
+
+    // عرض العدد على السباعية
+    PORTD &amp;= 0XF0;   // تصفير البتات الأربعة السفلى
+    PORTD |= count;  // وضع قيمة العدد
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>DDRD = 0X0F</span>: جعل الأطراف 0-3 كمخارج للـ 7-seg (نصف بايت سفلي)</li><li><span class='code-inline'>PORTB = 0X07</span>: تفعيل مقاومات السحب للأعلى على 8,9,10</li><li><span class='code-inline'>q1, q2</span>: مؤشرات لمنع التكرار (debouncing) - تضمن ضغطة واحدة لكل ضغط فعلي</li><li><span class='code-inline'>!(PINB & (1<<0))</span>: التحقق من الضغط على الزر 8 (القيمة تصبح LOW)</li><li><span class='code-inline'>PORTD &= 0XF0</span>: تصفير البتات الأربعة السفلى (0-3) مع الاحتفاظ بالعليا</li><li><span class='code-inline'>PORTD |= count</span>: وضع قيمة العدد في البتات السفلى للعرض على السباعية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+ <!-- Project 6 -->
+        <div class="project-card fade-in" id="project-5">
+            <div class="project-header">
+                <div class="project-number">6</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع السادس - حماية متعددة الحساسات (ATmega16)</h2>
+                    <p class="project-title-en">Project 6 - Advanced Multi-Sensor Security (ATmega16)</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        منظومة حماية متقدمة لثلاث طوابق مع حساسات حركة منفصلة لكل طابق. كل طابق يحتوي على حساس و ليد إشارة خاص. عند كشف حركة في أي طابق والمنظومة مفعلة، يُطلق إنذار صوتي ويُضاء الليد المقابل.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ثلاث حساسات حركة رقمية (مفاتيح SPDT) على PA1, PA2, PA3</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ثلاث ليدات إشارة (LED-RED) على PA4, PA5, PA6 مع مقاومات 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور إنذار 5V على PA7</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر تفعيل (ACTIVE) على PC0 - موصول للأرض مع pull-up</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد حالة التفعيل (LED-GREEN) على PC1 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر إلغاء تفعيل (DEACTIVATE) على PC2 - موصول للتغذية</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد طاقة (LED-RED) على PC3 مع مقاومة 220Ω</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        ATmega16 مع ثلاثة مفاتيح SPDT كحساسات حركة على PA1-PA3. ثلاثة ليدات LED-RED على PA4-PA6 مع مقاومات 220Ω. زمور BUZ1 على PA7. زر ACTIVE على PC0 مع مقاومة سحب للأعلى pull-up داخلية. ليد ACTIVE-GREEN على PC1. زر DEACTIVATE على PC2 مع مقاومة سحب للأسفل 10KΩ. ليد POWER-RED على PC3. عند كشف حركة في أي طابق، يُشغل الزمور ويُضاء الليد المقابل للطابق.
+                    </div>
+                </div>
+ <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+
+int main(void) {
+    int active = 0;
+
+    // إعدادات الدخل/الخرج
+    DDRA = 0b01111000;   // PA3-PA7 كمخارج (ليدات + زمور)
+    DDRC = 0b00001010;   // PC1 و PC3 كمخارج (ليدات)
+    PORTC = 0b00001001;  // pull-up على PC0 و PC2
+
+    while (1) {
+        // تفعيل المنظومة (الزر موصول للأرض)
+        if (!(PINC &amp; 0B00000001)) {
+            active = 1;
+            PORTC |= 0B00000010;  // تشغيل ليد التفعيل
+        }
+
+        // إلغاء تفعيل المنظومة (الزر موصول للتغذية)
+        if (PINC &amp; 0B00000100) {
+            active = 0;
+            PORTC &amp;= ~0B00000010;  // إطفاء ليد التفعيل
+            PORTA &amp;= ~0B01111000;  // إطفاء جميع الليدات والزمور
+        }
+
+        // كشف الحركة في الطوابق الثلاثة
+        if (PINA &amp; 0B00000001 &amp;&amp; active == 1) PORTA |= 0b01001000;  // الطابق 1
+        if (PINA &amp; 0B00000010 &amp;&amp; active == 1) PORTA |= 0b01010000;  // الطابق 2
+        if (PINA &amp; 0B00000100 &amp;&amp; active == 1) PORTA |= 0b01100000;  // الطابق 3
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>DDRA = 0b01111000</span>: جعل PA3-PA7 كمخارج (ليدات الطوابق + زمور)</li><li><span class='code-inline'>PORTC = 0b00001001</span>: تفعيل pull-up على PC0 (تفعيل) و PC2 (إلغاء)</li><li><span class='code-inline'>active</span>: متغير حالة المنظومة (0 = غير مفعلة، 1 = مفعلة)</li><li><span class='code-inline'>0b01001000</span>: تفعيل PA3 (حساس الطابق 1) و PA6 (ليد الطابق 1) - البتات 3 و 6</li><li><span class='code-inline'>0b01010000</span>: تفعيل PA4 (حساس الطابق 2) و PA6 (ليد الطابق 2) - البتات 4 و 6</li><li><span class='code-inline'>0b01100000</span>: تفعيل PA5 (حساس الطابق 3) و PA6 (ليد الطابق 3) - البتات 5 و 6</li><li><span class='code-inline'>PORTA &= ~0B01111000</span>: إطفاء جميع الليدات والزمور بتصفير البتات 3-6</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 7 -->
+        <div class="project-card fade-in" id="project-6">
+            <div class="project-header">
+                <div class="project-number">7</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الخامس (البديل) - إنذار حريق</h2>
+                    <p class="project-title-en">Project 5 (Alt) - Fire Alarm System</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام حماية من الحريق يقوم بإطلاق إنذار صوتي وتشغيل مضخة إطفاء عند حدوث حريق. عند كشف الحريق يُشغل الزمور والمضخة تلقائياً.
+                    </div>
+                </div>
+ <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد طاقة (LED-RED) على PB7 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">حساس حريق على PD1 - يعطي 1 عند الحريق، حالة عائمة ثم LOW</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر ضغط إضافي على PC2 (موصول للتغذية)</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور 5V على PD6</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مضخة إطفاء 5VDC على PB6 عبر ترانزستور 2N2222</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مقاومة 1KΩ للقاعدة، دايود حماية D3</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        ATmega16 مع حساس حريق على PD1 مع مقاومة سحب للأسفل. زمور BUZ1 على PD6 مباشرة. مضخة موتور 5V على PB6 عبر ترانزستور 2N2222 مع مقاومة 1KΩ على القاعدة ودايود حماية D3 (Flyback) موازٍ للمضخة. ليد LED-RED على PB7 مع مقاومة 220Ω. عند كشف الحريق (HIGH على PD1)، يُشغل الزمور على PD6 والمضخة على PB6.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+
+int main(void) {
+    // إعدادات الدخل/الخرج
+    DDRB = 0b11000000;   // PB6 و PB7 كمخارج (مضخة + ليد)
+    PORTB = 0b10000000;  // تشغيل ليد الطاقة PB7
+    DDRD = 0b01000000;   // PD6 كخرج للزمور
+
+    while (1) {
+        if (PINC &amp; 0b00000010) {  // قراءة حساس الحريق على PC1
+            PORTD |= 0b01000000;   // تشغيل الزمور على PD6
+            PORTB |= 0b01000000;   // تشغيل المضخة على PB6
+        } else {
+            PORTD &amp;= ~0b01000000;  // إطفاء الزمور
+            PORTB &amp;= ~0b01000000;  // إطفاء المضخة
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+ <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>DDRB = 0b11000000</span>: جعل PB6 (مضخة) و PB7 (ليد طاقة) كمخارج</li><li><span class='code-inline'>PORTB = 0b10000000</span>: تشغيل ليد الطاقة على PB7 دائماً</li><li><span class='code-inline'>PINC & 0b00000010</span>: قراءة حساس الحريق على الطرف PC1 (البت 1)</li><li><span class='code-inline'>PORTD |= 0b01000000</span>: تشغيل الزمور بتفعيل البت 6 في PORTD</li><li><span class='code-inline'>PORTB |= 0b01000000</span>: تشغيل المضخة بتفعيل البت 6 في PORTB</li><li><span class='code-inline'>&= ~</span>: استخدام AND مع NOT لتصفير بت معين دون التأثير على الباقي</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 8 -->
+        <div class="project-card fade-in" id="project-7">
+            <div class="project-header">
+                <div class="project-number">8</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع السابع - نظام تعبئة (50 قطعة)</h2>
+                    <p class="project-title-en">Project 7 - Packing System (50 Pieces)</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام تعبئة تمر فيه القطع على سير متحرك. كلما وصل عدد القطع إلى 50 يتوقف السير ويعطي زمور إشارة لمدة نصف ثانية. يقوم العامل بتبديل الصندوق ثم الضغط على زر START للبدء من جديد.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد تشغيل (LED-RED) على PB4 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور إشارة 5VDC على PD1</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">موتور DC 12V على PB3 عبر ترانزستور 2N2222</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر بدء START على PA6 - موصول للأرض مع مقاومة سحب للأعلى 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">حساس عد القطع على PD7 - رقمي يعطي 0V عند القطعة، حالة عائمة عند الراحة</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مقاومة سحب للأعلى 1KΩ على PD7، دايود حماية D2</div>
+            </div>
+                    </div>
+                </div>
+ <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        ATmega16 مع زر START على PA6 مع مقاومة سحب للأعلى 10KΩ. حساس عد القطع على PD7 مع مقاومة سحب للأعلى 1KΩ - يعطي LOW (0V) عند مرور قطعة. موتور DC 12V على PB3 عبر ترانزستور 2N2222 مع دايود حماية D2. زمور BUZ1 على PD1. ليد LED-RED على PB5 مع مقاومة 220Ω. يستخدم مكتبة _delay.h للتأخير الزمني. F_CPU = 1MHz.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#define F_CPU 1000000
+#include &lt;avr/io.h&gt;
+#include &lt;util/delay.h&gt;
+
+int main(void) {
+    int count = 0;  // عداد القطع
+
+    // إعدادات الدخل/الخرج
+    DDRB = 0b00011000;   // PB3 (موتور) و PB4 (ليد) كمخارج
+    DDRD = 0B00000010;   // PD1 (زمور) كخرج
+    PORTB = 0B00010000;  // تشغيل ليد التشغيل
+    PORTD = 0B10000000;  // تفعيل pull-up على PD7 (الحساس)
+
+    while (1) {
+        // زر البدء - يشغل الموتور ويصفّر العداد
+        if (PINA &amp; 0B01000000) {
+            PORTB |= 0B00001000;  // تشغيل الموتور
+            count = 0;             // تصفير العداد
+        }
+
+        // حساس العد - يعطي LOW عند مرور قطعة
+        if (!(PIND &amp; 0B10000000)) {
+            count++;
+            if (count == 50) {
+                PORTB &amp;= ~0B00001000;  // إيقاف الموتور
+                PORTD |= 0B00000010;    // تشغيل الزمور
+                _delay_ms(500);         // تأخير نصف ثانية
+                PORTD &amp;= ~0B00000010;   // إطفاء الزمور
+            }
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>#define F_CPU 1000000</span>: تعريف تردد المعالج 1MHz لمكتبة التأخير</li><li><span class='code-inline'>#include &lt;util/delay.h&gt;</span>: تضمين مكتبة التأخير الزمني</li><li><span class='code-inline'>PORTD = 0B10000000</span>: تفعيل pull-up على PD7 لقراءة الحساس بشكل صحيح</li><li><span class='code-inline'>!(PIND & 0B10000000)</span>: كشف القطعة - الحساس نشط LOW (يعطي 0 عند القطعة)</li><li><span class='code-inline'>count == 50</span>: التحقق من الوصول للعدد المطلوب (50 قطعة)</li><li><span class='code-inline'>_delay_ms(500)</span>: تأخير زمني 500 مللي ثانية (نصف ثانية) للزمور</li><li><span class='code-inline'>PORTB &= ~0B00001000</span>: إيقاف الموتور بتصفير البت 3</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 9 -->
+        <div class="project-card fade-in" id="project-8">
+            <div class="project-header">
+                <div class="project-number">9</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الثامن - نظام تعبئة متقدم مع تحديد العدد</h2>
+ <p class="project-title-en">Project 8 - Advanced Packing with Count Selection</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام تعبئة يتيح للمستخدم تحديد العدد الأقصى لسعة الصندوق باستخدام أزرار الزيادة والنقصان. يُعرض العدد المختار على سباعيتي قطع. عند الضغط على START يبدأ العد وعند الوصول للسعة المختارة يتوقف السير.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد تشغيل (LED-RED) على PB4 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">حساس عد القطع على PD7 - موصول للأرض (نشط LOW)</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">موتور DC 12V على PB3 عبر ترانزستور 2N2222</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر متابعة Continue على PA6 - موصول للتغذية مع pull-down 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر زيادة UP على PA0 - موصول للتغذية مع pull-down 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر نقصان DOWN على PA1 - موصول للتغذية مع pull-down 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سباعيتي قطع مشترك مهبط على PC0..PC7 عبر مفككي ترمير 7447</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        ATmega16 مع زري UP/DOWN على PA0/PA1 مع مقاومات سحب للأسفل 10KΩ. زر Continue على PA6 مع مقاومة سحب للأسفل 10KΩ. حساس على PD7 (نشط LOW). موتور على PB3 عبر ترانزستور. مفككا ترمير 7447 لسباعيتي قطع مشترك مهبط: PC0-PC3 للآحاد، PC4-PC7 للعشرات. يُستخدم مفكك الترمير لتقليل عدد الأطراف المستخدمة من 14 إلى 8.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                     <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+
+int main(void) {
+    int F1 = 0, F2 = 0, FS = 0;  // مؤشرات منع التكرار للأزرار
+    int count = 0;                // عدد القطع المعدة
+    int capacity = 0;           // السعة المختارة (0-99)
+    int ones = 0, tens = 0;      // آحاد وعشرات السعة
+
+    // إعدادات الدخل/الخرج
+    DDRB = 0x18;    // PB3 (موتور) و PB4 (ليد) كمخارج
+    PORTB = 0x10;   // تشغيل ليد التشغيل
+    DDRC = 0xFF;   // جميع أطراف C كمخارج للسباعية
+    PORTD = 0x80;   // pull-up على PD7 (الحساس)
+
+    while (1) {
+        // زر الزيادة UP
+        if (PINA &amp; 0x01) {
+            if (F1 == 1) {
+                F1 = 0;
+                if (capacity &lt; 99) capacity++;
+            }
+        } else F1 = 1;
+
+        // زر النقصان DOWN
+        if (PINA &amp; 0x02) {
+            if (F2 == 1) {
+                F2 = 0;
+                if (capacity &gt; 0) capacity--;
+            }
+        } else F2 = 1;
+
+        // استخراج الآحاد والعشرات
+        ones = capacity % 10;   // باقي القسمة على 10 = الآحاد
+        tens = capacity / 10;    // ناتج القسمة على 10 = العشرات
+
+        // عرض السعة على السباعيتين
+        PORTC = ones;            // إرسال الآحاد للمفكك الأول (PC0-PC3)
+        PORTC |= tens &lt;&lt; 4;      // إرسال العشرات للمفكك الثاني (PC4-PC7)
+
+        // زر البدء - يشغل الموتور ويصفّر العداد
+        if (PINA &amp; 0x40) {
+            count = 0;
+            PORTB |= 0x08;       // تشغيل الموتور
+        }
+
+        // حساس القطع - يعطي LOW عند القطعة
+        if (!(PIND &amp; 0x80)) {
+            if (FS == 1) {
+                FS = 0;
+                count++;
+                if (count == capacity)
+                    PORTB &amp;= ~0x08;  // إيقاف الموتور
+            }
+        } else FS = 1;
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>ones = capacity % 10</span>: استخراج رقم الآحاد باستخدام باقي القسمة على 10</li><li><span class='code-inline'>tens = capacity / 10</span>: استخراج رقم العشرات باستخدام ناتج القسمة على 10</li><li><span class='code-inline'>PORTC = ones</span>: إرسال الآحاد للمفكك الأول عبر PC0-PC3</li><li><span class='code-inline'>PORTC |= tens << 4</span>: إرسال العشرات للمفكك الثاني بإزاحة 4 بتات لليسار (PC4-PC7)</li><li><span class='code-inline'>F1, F2, FS</span>: مؤشرات لمنع التكرار (debouncing) لكل زر على حدة</li><li><span class='code-inline'>capacity < 99</span>: الحد الأقصى للسعة هو 99 (رقم من رقمين)</li><li><span class='code-inline'>count == capacity</span>: مقارنة عدد القطع المعدة بالسعة المختارة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 10 -->
+        <div class="project-card fade-in" id="project-9">
+            <div class="project-header">
+                <div class="project-number">10</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الرابع - مصعد مع مفكك ترمير BCD</h2>
+                     <p class="project-title-en">Project 4 - Elevator with BCD to 7-Segment Decoder</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        جزء من نظام مصعد لسبع طوابق (0-6) يقوم بإصدار صوت زمور عند الضغط على الزر وإظهار موضع الحجرة على سباعية القطع. يستخدم مفكك ترمير 7447 لتحويل BCD إلى ترميز السباعية.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور 12V على PA0 عبر ترانزستور 2N2222 مع مقاومة 1KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر ضغط على PC4 - موصول للتغذية مع مقاومة pull-down 10KΩ</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سبع حساسات نهاية شوط (Limit Switch) على PB0..PB6 - موصولة للأرض</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سباعية قطع مشترك مهبط على PD0..PD3 عبر مفكك ترمير 7447</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">مقاومات 220Ω للسباعية</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        ATmega16 مع زمور 12V على PA0 عبر ترانزستور 2N2222 مع مقاومة 1KΩ. زر على PC4 مع مقاومة سحب للأسفل 10KΩ. سبع مفاتيح SPST كحساسات نهاية شوط على PB0-PB6 مع تفعيل مقاومات السحب للأعلى الداخلية. مفكك ترمير 7447 على PD0-PD3 لسباعية قطع مشترك مهبط. المفكك يحول الكود الثنائي المرمز عشرياً BCD إلى ترميز السباعية.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+                     int main(void) {
+    // إعدادات البوابات
+    DDRA = 1 &lt;&lt; 0;          // PA0 كخرج للزمور
+    PORTB = 0b01111111;     // تفعيل pull-up على PB0-PB6
+    DDRD = 0b00001111;      // PD0-PD3 كمخارج BCD للمفكك
+
+    while (1) {
+        // تشغيل الزمور عند الضغط على الزر
+        if (PINC &amp; (1 &lt;&lt; 4))
+            PORTA |= 1 &lt;&lt; 0;
+        else
+            PORTA &amp;= ~(1 &lt;&lt; 0);
+
+        // إظهار رقم الطابق على السباعية
+        for (int i = 0; i &lt; 7; i++) {
+            if (!(PINB &amp; (1 &lt;&lt; i))) {  // كشف الضغط على حساس نهاية الشوط
+                PORTD &amp;= ~0x0f;         // تصفير BCD
+                PORTD |= i;              // إرسال رقم الطابق كـ BCD
+            }
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>PORTB = 0b01111111</span>: تفعيل pull-up على PB0-PB6 لحساسات نهاية الشوط</li><li><span class='code-inline'>DDRD = 0b00001111</span>: جعل PD0-PD3 كمخارج BCD للمفكك 7447</li><li><span class='code-inline'>for loop</span>: التكرار على جميع الحساسات السبعة (الطوابق 0-6)</li><li><span class='code-inline'>!(PINB & (1<<i))</span>: كشف الضغط على حساس نهاية الشوط (نشط LOW)</li><li><span class='code-inline'>PORTD &= ~0x0f</span>: تصفير البتات الأربعة السفلى (BCD)</li><li><span class='code-inline'>PORTD |= i</span>: إرسال رقم الطابق كـ BCD للمفكك 7447</li><li>المفكك 7447 يحول BCD إلى ترميز السباعية مباشرة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 11 -->
+        <div class="project-card fade-in" id="project-10">
+            <div class="project-header">
+                <div class="project-number">11</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع الثالث - مصعد مع سباعية قطع مباشرة</h2>
+                    <p class="project-title-en">Project 3 - Elevator with Direct 7-Segment Drive</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نفس وظيفة المشروع الرابع لكن مع توصيل سباعية القطع مباشرة للمتحكم بدون مفكك ترمير. يستخدم مصفوفة ترميز للأرقام على السباعية المهبط المشترك.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زمور 12V على PA0 عبر ترانزستور 2N2222</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر ضغط على PC4 مع pull-down 10KΩ</div>
+            </div>
+            <div class="component-item">
+                     <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سبع حساسات نهاية شوط على PB0..PB6 - موصولة للأرض</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سباعية قطع مشترك مهبط على PD0..PD6 مباشرة مع مقاومات 220Ω</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        مشابه للمشروع السابق لكن بدون مفكك ترمير. سباعية القطع موصولة مباشرة على PD0-PD6 مع مقاومات 220Ω. يستخدم مصفوفة ترميز segArr تحتوي على القيم السداسية عشرية لكل رقم. لأن السباعية مهبط مشترك، يُستخدم العامل NOT (~) لعكس البتات.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+
+int main(void) {
+    // مصفوفة ترميز الأرقام لسباعية القطع المهبط المشترك
+    int segArr[10] = {0x3f, 0x06, 0x5B, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67};
+
+    // إعدادات البوابات
+    DDRA = 1 &lt;&lt; 0;          // PA0 خرج للزمور
+    PORTB = 0b01111111;     // pull-up على PB0-PB6
+    DDRD = 0b01111111;      // PD0-PD6 مخارج للسباعية
+
+    while (1) {
+        // الزمور
+        if (PINC &amp; (1 &lt;&lt; 4))
+            PORTA |= 1 &lt;&lt; 0;
+        else
+            PORTA &amp;= ~(1 &lt;&lt; 0);
+
+        // إظهار رقم الطابق
+        for (int i = 0; i &lt; 7; i++) {
+            if (!(PINB &amp; (1 &lt;&lt; i))) {
+                PORTD &amp;= ~0x7f;       // تصفير البتات السبعة
+                PORTD = ~segArr[i];   // عكس البتات للمهبط المشترك
+            }
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>segArr[10]</span>: مصفوفة ترميز الأرقام 0-9 لسباعية القطع المهبط المشترك</li><li><span class='code-inline'>0x3f = 0b00111111</span>: ترميز الرقم 0 (جميع الشرائح ما عدا النقطة الوسطى)</li><li><span class='code-inline'>0x06 = 0b00000110</span>: ترميز الرقم 1 (شرائح b و c فقط)</li><li><span class='code-inline'>~segArr[i]</span>: عكس البتات لأن السباعية مهبط مشترك (نشط LOW)</li><li><span class='code-inline'>PORTD &= ~0x7f</span>: تصفير البتات السبعة السفلى (0-6)</li><li><span class='code-inline'>DDRD = 0b01111111</span>: جعل PD0-PD6 كمخارج مباشرة للسباعية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 12 -->
+        <div class="project-card fade-in" id="project-11">
+            <div class="project-header">
+                <div class="project-number">12</div>
+                     <div class="project-title-group">
+                    <h2 class="project-title">المشروع الثاني - عداد صاعد/نازل ATmega16</h2>
+                    <p class="project-title-en">Project 2 - Up/Down Counter (ATmega16)</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    ATmega16
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام عداد صاعد ونازل باستخدام ATmega16 مع سباعية قطع مهبط مشترك موصولة مباشرة على PC0-PC6. يستخدم ثلاثة أزرار للزيادة والنقصان والتصفير.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ATmega16</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ثلاثة أزرار ضغط (مفاتيح SPDT) على PA0..PA2 - موصولة للأرض</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">ليد طاقة (LED-RED) على PC7 مع مقاومة 220Ω</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سباعية قطع مهبط مشترك على PC0..PC6 مع مقاومة 220Ω مشتركة</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        ATmega16 مع ثلاثة مفاتيح SPDT على PA0-PA2 موصولة للأرض مع تفعيل مقاومات السحب للأعلى الداخلية. ليد LED-RED على PC7 مع مقاومة 220Ω. سباعية قطع مهبط مشترك على PC0-PC6 مع مقاومة 220Ω واحدة مشتركة. يستخدم مصفوفة ترميز segArr للأرقام 0-9.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>#include &lt;avr/io.h&gt;
+
+int main(void) {
+    // مصفوفة ترميز الأرقام للسباعية المهبط المشترك
+    int segArr[10] = {0x3f, 0x06, 0x5B, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67};
+    int counter = 0, q1 = 0, q2 = 0;  // العداد ومؤشرات منع التكرار
+
+    // إعدادات
+    PORTA = 0b00000111;     // تفعيل pull-up على PA0-PA2
+    DDRC = 0xff;            // جميع أطراف C كمخارج
+    PORTC = 0b10000000;     // تشغيل ليد الطاقة PC7
+    PORTC |= segArr[0];     // عرض الرقم 0 في البداية
+                     while (1) {
+        // زر الزيادة PA0
+        if (!(PINA &amp; 0b1)) {
+            if (q1 == 0) {
+                q1 = 1;
+                if (counter &lt; 9) counter++;
+            }
+        } else q1 = 0;
+
+        // زر النقصان PA1
+        if (!(PINA &amp; 0b10)) {
+            if (q2 == 0) {
+                q2 = 1;
+                if (counter &gt; 0) counter--;
+            }
+        } else q2 = 0;
+
+        // زر التصفير PA2
+        if (!(PINA &amp; 0b100)) counter = 0;
+
+        // عرض الرقم على السباعية
+        PORTC &amp;= ~0x7f;       // تصفير البتات السبعة السفلى
+        PORTC |= segArr[counter];  // عرض الرقم المطلوب
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>segArr</span>: مصفوفة ترميز للسباعية المهبط المشترك (0-9)</li><li><span class='code-inline'>PORTA = 0b00000111</span>: تفعيل pull-up على PA0-PA2 للأزرار</li><li><span class='code-inline'>q1, q2</span>: مؤشرات لمنع التكرار (debouncing) - 0 = ضغطة جديدة</li><li><span class='code-inline'>!(PINA & 0b1)</span>: كشف الضغط على PA0 (القيمة تصبح LOW)</li><li><span class='code-inline'>PORTC &= ~0x7f</span>: تصفير البتات السبعة السفلى (PC0-PC6)</li><li><span class='code-inline'>PORTC |= segArr[counter]</span>: عرض الرقم المطلوب مع الحفاظ على PC7</li><li><span class='code-inline'>counter < 9</span>: الحد الأقصى للعداد هو 9</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 13 -->
+        <div class="project-card fade-in" id="project-12">
+            <div class="project-header">
+                <div class="project-number">13</div>
+                <div class="project-title-group">
+                    <h2 class="project-title">المشروع السادس - عداد مع مقاطعات (Interrupts)</h2>
+                    <p class="project-title-en">Project 6 - Counter with Hardware Interrupts</p>
+                </div>
+                <div class="controller-badge">
+                    <i class="fas fa-microchip"></i>
+                    Arduino UNO
+                </div>
+            </div>
+
+            <div class="project-body">
+                <!-- Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> وصف المشروع</h3>
+                    <div class="description-box">
+                        نظام عداد يستخدم مقاطعات Arduino (Interrupts) للزيادة والنقصان مع سباعية قطع. يستخدم المقاطعات INT0 و INT1 للاستجابة الفورية للأزرار بدون الحاجة للاستطلاع المستمر.
+                    </div>
+                </div>
+
+                <!-- Components -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> المكونات المادية</h3>
+                    <div class="components-grid">
+                        
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">Arduino UNO R3</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر زيادة UP على INT0 (الطرف 2) - موصول للأرض مع pull-up</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر نقصان DOWN على INT1 (الطرف 3) - موصول للأرض مع pull-up</div>
+            </div>
+                     <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">زر تصفير RESET على الطرف 1 - موصول للأرض</div>
+            </div>
+            <div class="component-item">
+                <div class="component-icon"><i class="fas fa-microchip"></i></div>
+                <div class="component-text">سباعية قطع على 4..8 مع كود رد داخلي</div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Description -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-project-diagram"></i> وصف الدارة الكهربائية</h3>
+                    <div class="circuit-box">
+                        Arduino UNO مع زر UP على الطرف 2 (INT0) وزر DOWN على الطرف 3 (INT1) موصولين للأرض مع تفعيل مقاومات السحب للأعلى الداخلية. زر RESET على الطرف 1. سباعية قطع على 4-8. يستخدم attachInterrupt() لتفعيل المقاطعات عند الحافة الهابطة FALLING.
+                    </div>
+                </div>
+
+                <!-- Code -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-code"></i> الكود البرمجي</h3>
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span class="code-title"><i class="fas fa-terminal"></i> Source Code</span>
+                            <div class="code-dots">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="code-body">
+                            <pre><code>int count = 0;  // العداد العام
+
+void setup() {
+    pinMode(1, INPUT_PULLUP);   // زر التصفير
+    pinMode(2, INPUT_PULLUP);   // زر الزيادة (INT0)
+    pinMode(3, INPUT_PULLUP);   // زر النقصان (INT1)
+    pinMode(4, OUTPUT);         // سباعية القطع
+    pinMode(5, OUTPUT);
+    pinMode(6, OUTPUT);
+    pinMode(7, OUTPUT);
+    pinMode(8, OUTPUT);
+}
+
+void loop() {
+    // تفعيل المقاطعات عند الحافة الهابطة
+    attachInterrupt(0, up, FALLING);    // INT0 - الطرف 2
+    attachInterrupt(1, down, FALLING);  // INT1 - الطرف 3
+
+    // زر التصفير
+    if (!(PIND &amp; (1 &lt;&lt; 1)))
+        count = 0;
+
+    // عرض العدد على السباعية
+    PORTD &amp;= 0X0f;       // تصفير البتات العليا
+    PORTD |= count &lt;&lt; 4;  // إزاحة العدد 4 بتات لليسار
+}
+
+// دالة المقاطعة للزيادة
+void up() {
+    if (count &lt; 9) count++;
+}
+
+// دالة المقاطعة للنقصان
+void down() {
+    if (count &gt; 0) count--;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Explanation -->
+                <div class="section">
+                    <h3 class="section-title"><i class="fas fa-book-open"></i> شرح تفصيلي للكود</h3>
+                    <ul class="explanation-list">
+                        <li><span class='code-inline'>attachInterrupt(0, up, FALLING)</span>: تفعيل مقاطعة INT0 عند الحافة الهابطة</li><li><span class='code-inline'>attachInterrupt(1, down, FALLING)</span>: تفعيل مقاطعة INT1 عند الحافة الهابطة</li><li><span class='code-inline'>FALLING</span>: تفعيل المقاطعة عند الانتقال من HIGH إلى LOW (الحافة الهابطة)</li><li><span class='code-inline'>count << 4</span>: إزاحة العدد 4 بتات لليسار للعرض على الأطراف 4-7</li><li><span class='code-inline'>PORTD &= 0X0f</span>: تصفير البتات العليا (4-7) مع الاحتفاظ بالسفلى</li><li><span class='code-inline'>void up()</span>: دالة معالج المقاطعة للزيادة - تُستدعى تلقائياً</li><li>المقاطعات تسمح بالاستجابة الفورية بدون استهلاك وقت المعالج في الاستطلاع</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+                     <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-glow"></div>
+        <h2 class="designer-text">Designed by Hamza Omar</h2>
+        <p class="footer-sub">Microcontroller Projects Collection | AVR & Arduino</p>
+        <p class="footer-sub" style="margin-top: 10px;"><i class="fas fa-graduation-cap"></i> بنية الحاسوب 2 - المتحكم الصغري | م. آمال</p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Scroll to project function
+        function scrollToProject(index) {
+            const project = document.getElementById('project-' + index);
+            if (project) {
+                project.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Update active nav button
+                document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                    btn.classList.toggle('active', i === index);
+                });
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/hide scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active nav button on scroll
+        const projectCards = document.querySelectorAll('.project-card');
+        const navButtons = document.querySelectorAll('.nav-btn');
+
+        window.addEventListener('scroll', () => {
+            let current = 0;
+            projectCards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top <= 200) {
+                    current = index;
+                }
+            });
+
+            navButtons.forEach((btn, index) => {
+                btn.classList.toggle('active', index === current);
+            });
+        });
+    </script>
+</body>
+</html>
